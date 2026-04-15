@@ -7,7 +7,6 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 export default function LoginPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   const [currentState, setCurrentState] = useState("Login");
   const [isForgotPassword, setIsForgotPassword] = useState(false);
@@ -24,11 +23,12 @@ export default function LoginPage() {
 const [intendedPath, setIntendedPath] = useState("/");
 
 useEffect(() => {
-  const redirect = searchParams.get("redirect");
-  if (redirect) {
-    setIntendedPath(redirect);
+  if (typeof window !== "undefined") {
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get("redirect");
+    if (redirect) setIntendedPath(redirect);
   }
-}, [searchParams]);
+}, []);
 
   // ✅ Load remembered email (only for login mode)
   useEffect(() => {
