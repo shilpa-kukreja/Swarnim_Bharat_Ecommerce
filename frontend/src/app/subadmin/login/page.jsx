@@ -47,7 +47,7 @@ export default function AdminLogin() {
 
   {/* Image */}
   <img
-    src="/admin/login/subadminlogin.png "
+    src="/admin/login/subadminlogin.png"
     alt="Admin Illustration"
     className="h-full w-full object-cover transform hover:scale-105 transition-transform duration-700  rounded-2xl"
   />

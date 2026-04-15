@@ -21,7 +21,14 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const intendedPath = searchParams.get("redirect") || "/";
+const [intendedPath, setIntendedPath] = useState("/");
+
+useEffect(() => {
+  const redirect = searchParams.get("redirect");
+  if (redirect) {
+    setIntendedPath(redirect);
+  }
+}, [searchParams]);
 
   // ✅ Load remembered email (only for login mode)
   useEffect(() => {
@@ -73,6 +80,8 @@ export default function LoginPage() {
         payload
       );
 
+     
+
       localStorage.setItem("token", data.token);
       // localStorage.setItem("userData",JSON.stringify(res.data));
 
@@ -97,11 +106,13 @@ export default function LoginPage() {
 
   // ✅ Redirect if logged in
   useEffect(() => {
+  if (typeof window !== "undefined") {
     const token = localStorage.getItem("token");
     if (token) {
       router.push("/");
     }
-  }, []);
+  }
+}, [router]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-white p-6">
